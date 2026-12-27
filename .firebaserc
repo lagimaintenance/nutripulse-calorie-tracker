@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "refined-wording-pskhn",
+    "production": "refined-wording-pskhn"
+  }
+}

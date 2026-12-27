@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile & Targets",
+      "description": "User body metrics, BMI target, and daily nutrition/hydration caps",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "targetWeightKg": { "type": "number" },
+        "age": { "type": "number" },
+        "sex": { "type": "string", "pattern": "^(male|female)$" },
+        "activityLevel": { "type": "string", "pattern": "^(sedentary|light|moderate|active|very_active)$" },
+        "goalType": { "type": "string", "pattern": "^(lose|maintain|gain)$" },
+        "dailyCalorieCap": { "type": "number" },
+        "waterGoalMl": { "type": "number" },
+        "proteinGoalG": { "type": "number" },
+        "carbsGoalG": { "type": "number" },
+        "fatGoalG": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "heightCm", "weightKg", "targetWeightKg", "dailyCalorieCap"]
+    },
+    "FoodLog": {
+      "title": "Food Log Entry",
+      "description": "A logged meal or snack item for a given date",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "mealType": { "type": "string", "pattern": "^(breakfast|lunch|dinner|snack)$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "serving": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "date", "mealType", "name", "calories"]
+    },
+    "WaterLog": {
+      "title": "Water Log Entry",
+      "description": "Water intake entry in milliliters",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "amountMl": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "date", "amountMl"]
+    },
+    "ExerciseLog": {
+      "title": "Exercise Log Entry",
+      "description": "Workout or activity entry with calories burned",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "caloriesBurned": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "date", "name", "caloriesBurned"]
+    },
+    "WeightLog": {
+      "title": "Weight Check-in",
+      "description": "Body weight and BMI measurement over time",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weightKg": { "type": "number" },
+        "bmi": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "date", "weightKg", "bmi"]
+    }
+  },
+  "firestore": {
+    "/userProfiles/{profileId}": {
+      "schema": "UserProfile",
+      "description": "User body profile, BMI targets, and daily calorie cap"
+    },
+    "/foodLogs/{logId}": {
+      "schema": "FoodLog",
+      "description": "Daily food and macro entries owned by user"
+    },
+    "/waterLogs/{logId}": {
+      "schema": "WaterLog",
+      "description": "Daily hydration entries owned by user"
+    },
+    "/exerciseLogs/{logId}": {
+      "schema": "ExerciseLog",
+      "description": "Daily exercise entries owned by user"
+    },
+    "/weightLogs/{logId}": {
+      "schema": "WeightLog",
+      "description": "Weight check-in history owned by user"
+    }
+  }
+}

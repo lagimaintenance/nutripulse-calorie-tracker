@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyAY7o8ekjL3unb18uozkxvac0uli3kWRAI",
+  "appId": "1:871527079400:web:ba01a8741548f73772185d",
+  "authDomain": "refined-wording-pskhn.firebaseapp.com",
+  "messagingSenderId": "871527079400",
+  "projectId": "refined-wording-pskhn",
+  "projectNumber": "871527079400",
+  "storageBucket": "refined-wording-pskhn.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "calorietracker-db"
+}
